@@ -4,7 +4,8 @@
   <parent>
     <artifactId>companies-house-parent</artifactId>
     <groupId>uk.gov.companieshouse</groupId>
-    <version>2.1.12</version>
+    <version>3.0.0</version>
+    <relativePath/>
   </parent>
   <name>data-reconciliation</name>
   <description>Application to compare Oracle and MongoDB data</description>
@@ -14,13 +15,11 @@
     <java.version>21</java.version>
 
     <!-- CH Internal -->
-    <kafka-models.version>3.0.8</kafka-models.version>
-    <structured-logging.version>3.0.36</structured-logging.version>
     <!-- Third party -->
     <elasticsearch.version>7.10.2</elasticsearch.version>
     <oracle.ojdbc11.version>23.6.0.24.10</oracle.ojdbc11.version>
-    <apache.camel.version>4.11.0</apache.camel.version>
-    <spring.boot.version>3.5.9</spring.boot.version>
+    <apache.camel.version>4.23.0</apache.camel.version>
+    <spring.boot.version>4.1.1</spring.boot.version>
     <maven.compiler.source>${java.version}</maven.compiler.source>
     <maven.compiler.target>${java.version}</maven.compiler.target>
     <amazon-sts.version>2.30.14</amazon-sts.version>
@@ -63,6 +62,20 @@
   </properties>
   <dependencyManagement>
     <dependencies>
+      <dependency>
+        <groupId>uk.gov.companieshouse</groupId>
+        <artifactId>ch-dependency-bom</artifactId>
+        <version>0.1.43</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>uk.gov.companieshouse</groupId>
+        <artifactId>ch-test-bom</artifactId>
+        <version>0.1.43</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
       <!--https://camel.apache.org/camel-spring-boot/4.8.x/index.html#_camel_spring_boot_bom_vs_camel_spring_boot_dependencies_bom-->
       <dependency>
         <groupId>org.apache.camel.springboot</groupId>
@@ -141,7 +154,6 @@
     <dependency>
       <groupId>uk.gov.companieshouse</groupId>
       <artifactId>structured-logging</artifactId>
-      <version>${structured-logging.version}</version>
       <exclusions>
         <exclusion>
           <groupId>org.slf4j</groupId>
@@ -152,6 +164,11 @@
     <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-logging</artifactId>
+    </dependency>
+    <!-- Required at runtime by structured-logging 4.x (Jackson 3) -->
+    <dependency>
+      <groupId>tools.jackson.core</groupId>
+      <artifactId>jackson-databind</artifactId>
     </dependency>
     <dependency>
       <groupId>org.springframework.boot</groupId>
@@ -233,7 +250,6 @@
     <dependency>
       <groupId>uk.gov.companieshouse</groupId>
       <artifactId>kafka-models</artifactId>
-      <version>${kafka-models.version}</version>
       <exclusions>
         <exclusion>
           <groupId>org.eclipse.jetty.http2</groupId>
